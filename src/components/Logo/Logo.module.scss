@@ -1,0 +1,66 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  font-weight: $weight-extrabold;
+  letter-spacing: -0.03em;
+  color: $color-text;
+}
+
+.mark {
+  display: block;
+  width: 48px;
+  height: 42px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.text {
+  font-size: $font-size-lg;
+}
+
+.accent {
+  color: $color-brand-green-dark;
+}
+
+// ---------- Sizes ----------
+.sm {
+  .mark {
+    width: 36px;
+    height: 32px;
+  }
+  .text {
+    font-size: $font-size-base;
+  }
+}
+
+.md {
+  .mark {
+    width: 48px;
+    height: 42px;
+  }
+}
+
+.lg {
+  .mark {
+    width: 58px;
+    height: 52px;
+  }
+  .text {
+    font-size: $font-size-xl;
+  }
+}
+
+// ---------- Variants ----------
+.light {
+  color: #fff;
+  .accent {
+    color: $color-brand-green;
+  }
+
+  .mark {
+    padding: 3px;
+    border-radius: $radius-sm;
+    background: #fff;
+  }
+}

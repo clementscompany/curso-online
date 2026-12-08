@@ -1,0 +1,252 @@
+.layout {
+  min-height: 100vh;
+  background: $color-bg;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  @include respond-to('desktop') {
+    padding-left: $sidebar-width;
+    transition: padding-left $transition;
+  }
+}
+
+.collapsed .main {
+  @include respond-to('desktop') {
+    padding-left: $sidebar-width-collapsed;
+  }
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar - 10;
+  @include flex(row, flex-start, center, $space-4);
+  height: $navbar-height;
+  padding-inline: $space-5;
+  border-bottom: 1px solid $color-border;
+  @include glass(0.9);
+
+  @include respond-to('desktop') {
+    padding-inline: $space-8;
+  }
+}
+
+.burger {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: $color-card;
+  color: $color-text;
+  @include flex-center;
+
+  @include respond-to('desktop') {
+    display: none;
+  }
+}
+
+.search {
+  flex: 1;
+  max-width: 460px;
+  @include flex(row, flex-start, center, $space-2);
+  padding: $space-2 $space-4;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  color: $color-text-soft;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+    background: $color-card;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: $font-size-sm;
+    color: $color-text;
+    outline: none;
+
+    &::placeholder {
+      color: $color-text-soft;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  button {
+    color: $color-text-soft;
+    @include flex-center;
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+}
+
+.headerActions {
+  margin-left: auto;
+  @include flex(row, flex-end, center, $space-2);
+}
+
+.iconButton {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: $color-card;
+  color: $color-text-muted;
+  @include flex-center;
+  transition: color $transition-fast, border-color $transition-fast, background $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+    border-color: $color-primary-border;
+    background: $color-primary-soft;
+  }
+}
+
+.dot {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: $radius-full;
+  background: $color-danger;
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: $weight-bold;
+  border: 2px solid $color-card;
+  @include flex-center;
+}
+
+.notifications {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xl;
+  overflow: hidden;
+  transform-origin: top right;
+}
+
+.panelHeader {
+  @include flex-between;
+  padding: $space-4 $space-5;
+  border-bottom: 1px solid $color-border;
+
+  strong {
+    font-size: $font-size-sm;
+  }
+
+  span {
+    @include flex(row, flex-end, center, 4px);
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+  }
+}
+
+.panelList {
+  max-height: 340px;
+  overflow-y: auto;
+  @include scrollbar(6px);
+
+  li {
+    @include flex-between($space-3);
+    padding: $space-4 $space-5;
+    border-bottom: 1px solid $color-border-soft;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    strong {
+      display: block;
+      font-size: $font-size-sm;
+      font-weight: $weight-semibold;
+    }
+
+    p {
+      font-size: $font-size-xs;
+      color: $color-text-muted;
+    }
+
+    > span {
+      flex-shrink: 0;
+      font-size: 0.6875rem;
+      color: $color-text-soft;
+    }
+  }
+}
+
+.unread {
+  background: $color-primary-soft;
+}
+
+.profileChip {
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-1 $space-2 $space-1 $space-1;
+  border-radius: $radius-full;
+  border: 1px solid $color-border;
+  background: $color-card;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $color-primary-border;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.profileMeta {
+  display: none;
+  flex-direction: column;
+  line-height: 1.2;
+
+  @include respond-to('tablet') {
+    display: flex;
+  }
+
+  strong {
+    font-size: $font-size-xs;
+    font-weight: $weight-semibold;
+  }
+}
+
+.content {
+  flex: 1;
+  padding: $space-6 $space-5 $space-16;
+
+  @include respond-to('desktop') {
+    padding: $space-8 $space-8 $space-16;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-sidebar - 1;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+}

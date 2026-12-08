@@ -1,0 +1,279 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+// ---------------- Summary ----------------
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-4;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ---------------- Filters ----------------
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include respond-to('tablet') {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.search {
+  flex: 1;
+  @include flex(row, flex-start, center, $space-2);
+  padding: $space-3 $space-4;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text-soft;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: $font-size-sm;
+    color: $color-text;
+    outline: none;
+
+    &::placeholder {
+      color: $color-text-soft;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+}
+
+.selectGroup {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+
+  span {
+    font-weight: $weight-medium;
+  }
+
+  select {
+    @include input-base;
+    padding: $space-2 $space-3;
+    min-width: 160px;
+    cursor: pointer;
+  }
+}
+
+// ---------------- Grid ----------------
+.grid {
+  display: grid;
+  gap: $space-5;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-6;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition, border-color $transition;
+
+  &:hover {
+    box-shadow: $shadow-lg;
+    border-color: $color-primary-border;
+  }
+}
+
+.cardTop {
+  @include flex-between($space-3);
+}
+
+.category {
+  font-size: $font-size-xs;
+  font-weight: $weight-medium;
+  color: $color-text-soft;
+}
+
+.cardTitle {
+  font-size: $font-size-md;
+  font-weight: $weight-bold;
+}
+
+.cardText {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  @include truncate(2);
+}
+
+.cardMeta {
+  @include flex(row, flex-start, center, $space-4);
+  flex-wrap: wrap;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+
+  span {
+    @include flex(row, flex-start, center, 4px);
+  }
+
+  svg {
+    color: $color-text-soft;
+  }
+}
+
+.solvedBadge {
+  align-self: flex-start;
+}
+
+.cardActions {
+  @include flex(row, flex-start, center, $space-2);
+  flex-wrap: wrap;
+  margin-top: $space-1;
+}
+
+// ---------------- Modal ----------------
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.modalMeta {
+  @include flex(row, flex-start, center, $space-4);
+  flex-wrap: wrap;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  span {
+    @include flex(row, flex-start, center, 6px);
+  }
+}
+
+.modalCategory {
+  font-weight: $weight-medium;
+  color: $color-text-soft;
+}
+
+.modalEditor {
+  width: 100%;
+  min-height: 200px;
+  padding: $space-4;
+  font-family: $font-mono;
+  font-size: $font-size-sm;
+  line-height: 1.7;
+  color: #e2e8f0;
+  background: $color-dark;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  resize: vertical;
+  tab-size: 2;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary-light;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.25);
+  }
+}
+
+// ---------------- Result ----------------
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4 $space-5;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+}
+
+.resultOk {
+  background: $color-success-soft;
+  border-color: #bbf7d0;
+
+  .resultHead {
+    color: #15803d;
+  }
+}
+
+.resultFail {
+  background: $color-danger-soft;
+  border-color: #fecaca;
+
+  .resultHead {
+    color: #b91c1c;
+  }
+}
+
+.resultHead {
+  @include flex(row, flex-start, center, $space-2);
+  flex-wrap: wrap;
+  font-size: $font-size-sm;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.resultXp {
+  margin-left: auto;
+}
+
+.resultText {
+  font-size: $font-size-sm;
+  color: $color-text;
+}
+
+.tests {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  li {
+    @include flex(row, flex-start, center, $space-2);
+    font-size: $font-size-sm;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.testOk {
+  color: #15803d;
+}
+
+.testFail {
+  color: #b91c1c;
+}

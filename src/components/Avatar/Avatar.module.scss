@@ -1,0 +1,61 @@
+.avatar {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  overflow: visible;
+  background: $color-primary;
+  color: $color-text-inverse;
+  font-size: var(--avatar-font);
+  font-weight: $weight-semibold;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  @include flex-center;
+  letter-spacing: 0.02em;
+}
+
+.ring {
+  padding: 3px;
+  background: $color-brand-green-dark;
+  img,
+  .fallback {
+    border: 2px solid $color-card;
+  }
+}
+
+.status {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  width: 28%;
+  height: 28%;
+  min-width: 9px;
+  min-height: 9px;
+  border-radius: 50%;
+  border: 2px solid $color-card;
+  background: $color-text-soft;
+}
+
+.online {
+  background: $color-success;
+}
+.busy {
+  background: $color-danger;
+}
+.away {
+  background: $color-warning;
+}

@@ -1,0 +1,32 @@
+.empty {
+  @include flex(column, center, center, $space-3);
+  padding: $space-12 $space-6;
+  text-align: center;
+  background: $color-card;
+  border: 1px dashed $color-border;
+  border-radius: $radius-lg;
+}
+
+.icon {
+  width: 58px;
+  height: 58px;
+  border-radius: $radius-lg;
+  background: $color-primary-soft;
+  color: $color-primary;
+  @include flex-center;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $weight-bold;
+}
+
+.description {
+  max-width: 46ch;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.action {
+  margin-top: $space-2;
+}

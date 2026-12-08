@@ -1,0 +1,62 @@
+.wrapper {
+  min-height: 100vh;
+  @include flex-center;
+  padding: $space-6;
+  background: $color-bg;
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: $space-10;
+  text-align: center;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-lg;
+
+  h1 {
+    font-size: $font-size-2xl;
+    font-weight: $weight-bold;
+    margin-bottom: $space-3;
+  }
+
+  p {
+    font-size: $font-size-sm;
+  }
+}
+
+.code {
+  display: inline-block;
+  margin-bottom: $space-4;
+  font-size: $font-size-3xl;
+  font-weight: $weight-extrabold;
+  color: $color-primary;
+}
+
+.detail {
+  margin: $space-5 0;
+  padding: $space-4;
+  text-align: left;
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-danger;
+  background: $color-danger-soft;
+  border-radius: $radius-md;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.action {
+  padding: $space-3 $space-6;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: #fff;
+  font-size: $font-size-sm;
+  font-weight: $weight-semibold;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}

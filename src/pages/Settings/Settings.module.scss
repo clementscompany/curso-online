@@ -1,0 +1,442 @@
+.page {
+  max-width: 1080px;
+}
+
+// ---------------- Layout ----------------
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to('desktop') {
+    grid-template-columns: 260px 1fr;
+    align-items: start;
+  }
+}
+
+// ---------------- Section nav ----------------
+.nav {
+  display: flex;
+  flex-direction: row;
+  gap: $space-2;
+  overflow-x: auto;
+  padding-bottom: $space-2;
+  @include scrollbar(6px, $color-border-soft);
+
+  @include respond-to('desktop') {
+    flex-direction: column;
+    overflow: visible;
+    position: sticky;
+    top: $space-6;
+    padding-bottom: 0;
+  }
+}
+
+.navItem {
+  position: relative;
+  @include flex(row, flex-start, center, $space-3);
+  flex-shrink: 0;
+  padding: $space-3 $space-4;
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+  border-radius: $radius-md;
+  white-space: nowrap;
+  text-align: left;
+  transition: color $transition-fast;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.navActive {
+  color: $color-primary;
+  font-weight: $weight-semibold;
+}
+
+.navIndicator {
+  position: absolute;
+  inset: 0;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  border: 1px solid $color-primary-border;
+}
+
+.navDanger {
+  &.navActive {
+    color: $color-danger;
+  }
+
+  .navIndicator {
+    background: $color-danger-soft;
+    border-color: #fecaca;
+  }
+}
+
+// ---------------- Panels ----------------
+.panelArea {
+  min-width: 0;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.panelDanger {
+  border-color: #fecaca;
+  box-shadow: 0 0 0 1px rgba($color-danger, 0.08);
+}
+
+.panelHead {
+  margin-bottom: $space-6;
+  padding-bottom: $space-5;
+  border-bottom: 1px solid $color-border-soft;
+
+  h2 {
+    font-size: $font-size-lg;
+    font-weight: $weight-bold;
+  }
+
+  p {
+    margin-top: $space-1;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}
+
+.panelBody {
+  @include flex(column, flex-start, stretch, $space-6);
+}
+
+.panelActions {
+  @include flex(row, flex-start, center, $space-4);
+  flex-wrap: wrap;
+}
+
+.successNote {
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-success;
+}
+
+.errorNote {
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-danger;
+}
+
+// ---------------- Read-only rows ----------------
+.readonlyList {
+  @include flex(column, flex-start, stretch, $space-3);
+}
+
+.readonlyRow {
+  @include flex-between($space-4);
+  flex-wrap: wrap;
+  gap: $space-3;
+  padding: $space-4;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+}
+
+.readonlyLabel {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.lockHint {
+  @include flex(row, flex-start, center, $space-1);
+  font-size: $font-size-xs;
+  color: $color-text-soft;
+}
+
+// ---------------- Fields ----------------
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form {
+  @include flex(column, flex-start, stretch, $space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+
+  input,
+  select {
+    @include input-base;
+  }
+
+  select {
+    cursor: pointer;
+  }
+}
+
+.inputWrap {
+  position: relative;
+
+  input {
+    @include input-base;
+    padding-right: $space-10;
+  }
+}
+
+.reveal {
+  position: absolute;
+  top: 50%;
+  right: $space-2;
+  transform: translateY(-50%);
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  color: $color-text-soft;
+  transition: color $transition-fast, background $transition-fast;
+
+  &:hover {
+    color: $color-text;
+    background: $color-bg;
+  }
+}
+
+.hint {
+  font-size: $font-size-xs;
+  color: $color-text-soft;
+}
+
+// ---------------- Password strength ----------------
+.strength {
+  @include flex(row, flex-start, center, $space-3);
+}
+
+.strengthBars {
+  @include flex(row, flex-start, center, 5px);
+  flex: 1;
+  max-width: 180px;
+}
+
+.strengthBar {
+  flex: 1;
+  height: 6px;
+  border-radius: $radius-full;
+  background: $color-border;
+}
+
+.strengthLabel {
+  font-size: $font-size-xs;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+}
+
+.strengthWeak {
+  background: $color-danger;
+}
+.strengthMedium {
+  background: $color-warning;
+}
+.strengthStrong {
+  background: $color-success;
+}
+
+// ---------------- Toggles ----------------
+.toggleList {
+  @include flex(column, flex-start, stretch, 0);
+}
+
+.toggleRow {
+  @include flex-between($space-4);
+  gap: $space-4;
+  padding: $space-4 0;
+  border-bottom: 1px solid $color-border-soft;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.toggleInfo {
+  min-width: 0;
+}
+
+.toggleLabel {
+  display: block;
+  font-size: $font-size-sm;
+  font-weight: $weight-semibold;
+  color: $color-text;
+  cursor: pointer;
+}
+
+.toggleDesc {
+  margin-top: 2px;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border-radius: $radius-full;
+  background: $color-border;
+  transition: background $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    background: #cbd5e1;
+  }
+}
+
+.switchOn {
+  background: $color-primary;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+.knob {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: $radius-full;
+  background: $color-card;
+  box-shadow: $shadow-xs;
+  transition: transform $transition-fast;
+}
+
+.switchOn .knob {
+  transform: translateX(20px);
+}
+
+// ---------------- Appearance ----------------
+.appearanceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.blockLabel {
+  font-size: $font-size-sm;
+  font-weight: $weight-semibold;
+  color: $color-text;
+}
+
+.segmented {
+  @include flex(row, flex-start, center, $space-1);
+  flex-wrap: wrap;
+  padding: $space-1;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  align-self: flex-start;
+}
+
+.segment {
+  @include flex(row, flex-start, center, $space-2);
+  padding: $space-2 $space-4;
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+  border-radius: $radius-sm;
+  transition: background $transition-fast, color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.segmentActive {
+  background: $color-card;
+  color: $color-primary;
+  box-shadow: $shadow-xs;
+}
+
+// ---------------- Info boxes ----------------
+.infoBox {
+  @include flex(row, flex-start, flex-start, $space-3);
+  padding: $space-4;
+  background: $color-primary-soft;
+  border: 1px solid $color-primary-border;
+  border-radius: $radius-md;
+  color: $color-primary;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  p {
+    font-size: $font-size-xs;
+    color: $color-primary-dark;
+  }
+}
+
+.warnBox {
+  @include flex(row, flex-start, flex-start, $space-3);
+  margin-top: $space-5;
+  padding: $space-4;
+  background: $color-danger-soft;
+  border: 1px solid #fecaca;
+  border-radius: $radius-md;
+  color: $color-danger;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  p {
+    font-size: $font-size-xs;
+    color: #b91c1c;
+  }
+}
+
+// ---------------- Danger zone ----------------
+.dangerRow {
+  @include flex-between($space-6);
+  flex-wrap: wrap;
+  gap: $space-4;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-bold;
+    color: $color-text;
+  }
+
+  p {
+    margin-top: $space-1;
+    max-width: 52ch;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}

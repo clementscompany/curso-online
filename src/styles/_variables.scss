@@ -1,0 +1,126 @@
+// ============================================================
+// IPIB Code - Design Tokens
+// ============================================================
+
+// ---------- Colors ----------
+$color-primary: #022b9c;
+$color-primary-dark: #00227e;
+$color-primary-darker: #001956;
+$color-primary-light: #2852bd;
+$color-primary-soft: #edf2ff;
+$color-primary-border: #cbd8ff;
+$color-brand-green: #1cc80b;
+$color-brand-green-dark: #087a05;
+$color-brand-green-soft: #edfae9;
+
+$color-dark: #0f172a;
+$color-dark-soft: #1e293b;
+$color-success: #22c55e;
+$color-success-soft: #f0fdf4;
+$color-warning: #f59e0b;
+$color-warning-soft: #fffbeb;
+$color-danger: #ef4444;
+$color-danger-soft: #fef2f2;
+$color-purple: $color-brand-green-dark;
+$color-purple-soft: $color-brand-green-soft;
+$color-cyan: #06b6d4;
+
+$color-bg: #f8fafc;
+$color-card: #ffffff;
+$color-border: #e2e8f0;
+$color-border-soft: #f1f5f9;
+
+$color-text: #0f172a;
+$color-text-muted: #64748b;
+$color-text-soft: #94a3b8;
+$color-text-inverse: #ffffff;
+
+// ---------- Typography ----------
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+  sans-serif;
+$font-mono: 'Fira Code', 'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace;
+
+$font-size-xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-2xl: 1.875rem; // 30px
+$font-size-3xl: 2.25rem; // 36px
+$font-size-4xl: 3rem; // 48px
+$font-size-5xl: 3.75rem; // 60px
+
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-semibold: 600;
+$weight-bold: 700;
+$weight-extrabold: 800;
+
+$line-tight: 1.2;
+$line-snug: 1.4;
+$line-normal: 1.6;
+
+// ---------- Spacing scale ----------
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+$space-20: 5rem;
+$space-24: 6rem;
+
+// ---------- Radius ----------
+$radius-xs: 6px;
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 20px;
+$radius-2xl: 28px;
+$radius-full: 999px;
+
+// ---------- Shadows ----------
+$shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+$shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+$shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+$shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.1);
+$shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.14);
+$shadow-primary: 0 10px 24px rgba(2, 43, 156, 0.24);
+
+// ---------- Motion ----------
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$transition-fast: 150ms $ease-in-out;
+$transition: 250ms $ease-in-out;
+$transition-slow: 400ms $ease-out;
+
+// ---------- Layout ----------
+$navbar-height: 72px;
+$sidebar-width: 264px;
+$sidebar-width-collapsed: 84px;
+$container-max: 1240px;
+$container-pad: $space-6;
+
+// ---------- Breakpoints ----------
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1280px;
+
+$breakpoints: (
+  'mobile': $bp-mobile,
+  'tablet': $bp-tablet,
+  'desktop': $bp-desktop,
+  'wide': $bp-wide,
+);
+
+// ---------- Z-index ----------
+$z-sidebar: 60;
+$z-navbar: 70;
+$z-modal: 200;
+$z-toast: 300;

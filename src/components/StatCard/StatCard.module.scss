@@ -1,0 +1,86 @@
+.card {
+  @include flex(row, flex-start, flex-start, $space-4);
+  padding: $space-5;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition, border-color $transition, transform $transition;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    border-color: $color-primary-border;
+    transform: translateY(-3px);
+  }
+}
+
+.icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  @include flex-center;
+}
+
+.primary {
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+.success {
+  background: $color-success-soft;
+  color: #16a34a;
+}
+.warning {
+  background: $color-warning-soft;
+  color: #d97706;
+}
+.danger {
+  background: $color-danger-soft;
+  color: $color-danger;
+}
+.purple {
+  background: $color-purple-soft;
+  color: $color-purple;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: $font-size-xs;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+}
+
+.value {
+  font-size: $font-size-xl;
+  font-weight: $weight-extrabold;
+  letter-spacing: -0.02em;
+  color: $color-text;
+  line-height: 1.2;
+}
+
+.suffix {
+  margin-left: 2px;
+  font-size: $font-size-sm;
+  color: $color-text-soft;
+}
+
+.trend {
+  @include flex(row, flex-start, center, 4px);
+  margin-top: $space-1;
+  font-size: 0.6875rem;
+  font-weight: $weight-medium;
+}
+
+.up {
+  color: $color-success;
+}
+
+.down {
+  color: $color-danger;
+}

@@ -1,0 +1,186 @@
+@use 'sass:map';
+@use 'sass:color';
+@use 'variables' as *;
+
+// ============================================================
+// Mixins
+// ============================================================
+
+// ---------- Responsive ----------
+/// Mobile-first breakpoint helper: @include respond-to('tablet') { ... }
+@mixin respond-to($name) {
+  $size: map.get($breakpoints, $name);
+  @if $size {
+    @media (min-width: $size) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$name}`. Available: #{map.keys($breakpoints)}";
+  }
+}
+
+/// Max-width helper for progressive enhancement: @include respond-below('desktop') { ... }
+@mixin respond-below($name) {
+  $size: map.get($breakpoints, $name);
+  @if $size {
+    @media (max-width: ($size - 1px)) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint `#{$name}`";
+  }
+}
+
+// ---------- Layout helpers ----------
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin flex-center($gap: 0) {
+  @include flex(row, center, center, $gap);
+}
+
+@mixin flex-between($gap: 0) {
+  @include flex(row, space-between, center, $gap);
+}
+
+@mixin absolute-fill {
+  position: absolute;
+  inset: 0;
+}
+
+@mixin center-self {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// ---------- Cards / surfaces ----------
+@mixin card-surface($radius: $radius-lg, $shadow: $shadow-sm) {
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+@mixin hover-lift($y: -4px, $shadow: $shadow-lg) {
+  transition: transform $transition, box-shadow $transition, border-color $transition;
+  &:hover {
+    transform: translateY($y);
+    box-shadow: $shadow;
+    border-color: $color-primary-border;
+  }
+}
+
+// ---------- Typography ----------
+@mixin heading($size: $font-size-2xl, $weight: $weight-bold) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-tight;
+  letter-spacing: -0.02em;
+  color: $color-text;
+}
+
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@mixin section-title {
+  font-size: $font-size-2xl;
+  font-weight: $weight-bold;
+  letter-spacing: -0.02em;
+  color: $color-text;
+  @include respond-to('tablet') {
+    font-size: $font-size-3xl;
+  }
+}
+
+// ---------- Inputs ----------
+@mixin input-base {
+  width: 100%;
+  padding: $space-3 $space-4;
+  font-family: inherit;
+  font-size: $font-size-sm;
+  color: $color-text;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+  &::placeholder {
+    color: $color-text-soft;
+  }
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+  }
+  &:disabled {
+    background: $color-bg;
+    cursor: not-allowed;
+  }
+}
+
+// ---------- Effects ----------
+@mixin glass($alpha: 0.72) {
+  background: rgba(255, 255, 255, $alpha);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+
+@mixin focus-ring($color: $color-primary) {
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba($color, 0.28);
+  }
+}
+
+@mixin scrollbar($size: 8px, $thumb: $color-border) {
+  &::-webkit-scrollbar {
+    width: $size;
+    height: $size;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: $radius-full;
+    &:hover {
+      background: color.adjust($thumb, $lightness: -8%);
+    }
+  }
+}
+
+// ---------- Skeletons ----------
+@mixin skeleton {
+  background: $color-border-soft;
+  animation: ipib-pulse 1.4s ease-in-out infinite;
+  border-radius: $radius-sm;
+}
+
+// ---------- Container ----------
+@mixin container($max: $container-max) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: $container-pad;
+  @include respond-to('tablet') {
+    padding-inline: $space-8;
+  }
+}

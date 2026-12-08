@@ -1,0 +1,213 @@
+.sidebar {
+  position: fixed;
+  inset-block: 0;
+  left: 0;
+  z-index: $z-sidebar;
+  width: $sidebar-width;
+  display: flex;
+  flex-direction: column;
+  background: $color-card;
+  border-right: 1px solid $color-border;
+  transition: width $transition, transform $transition;
+  transform: translateX(-100%);
+
+  @include respond-to('desktop') {
+    transform: none;
+  }
+}
+
+.mobileOpen {
+  transform: translateX(0);
+  box-shadow: $shadow-xl;
+}
+
+.collapsed {
+  width: $sidebar-width-collapsed;
+}
+
+.header {
+  @include flex-between($space-2);
+  height: $navbar-height;
+  padding-inline: $space-4;
+  border-bottom: 1px solid $color-border;
+  flex-shrink: 0;
+}
+
+.collapsed .header {
+  justify-content: center;
+  padding-inline: $space-2;
+
+  .toggle {
+    display: none;
+  }
+}
+
+.toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  color: $color-text-soft;
+  @include flex-center;
+  transition: background $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: $color-bg;
+    color: $color-text;
+  }
+
+  @include respond-below('desktop') {
+    display: none;
+  }
+}
+
+.toggleIcon {
+  transition: transform $transition;
+}
+
+.flipped {
+  transform: rotate(180deg);
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-4 $space-3;
+  @include scrollbar(6px);
+}
+
+.collapsed .nav {
+  @include respond-to('desktop') {
+    padding-inline: $space-2;
+  }
+}
+
+.section {
+  & + & {
+    margin-top: $space-5;
+  }
+}
+
+.sectionTitle {
+  display: block;
+  padding: 0 $space-3;
+  margin-bottom: $space-2;
+  font-size: 0.6875rem;
+  font-weight: $weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-soft;
+}
+
+.item {
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-3;
+  margin-bottom: 2px;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+  transition: background $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: $color-bg;
+    color: $color-text;
+  }
+}
+
+.iconOnly {
+  justify-content: center;
+  padding: $space-3 0;
+}
+
+.active {
+  color: $color-primary;
+  background: $color-primary-soft;
+  font-weight: $weight-semibold;
+
+  .itemIcon {
+    color: $color-primary;
+  }
+}
+
+.itemIcon {
+  flex-shrink: 0;
+  color: $color-text-soft;
+}
+
+.itemLabel {
+  @include truncate;
+}
+
+.footer {
+  flex-shrink: 0;
+  padding: $space-4 $space-3 $space-3;
+  border-top: 1px solid $color-border;
+}
+
+.levelCard {
+  padding: $space-3 $space-4;
+  margin-bottom: $space-3;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: #fff;
+}
+
+.levelTop {
+  @include flex-between;
+  margin-bottom: $space-3;
+  font-size: $font-size-xs;
+}
+
+.levelBadge {
+  @include flex(row, flex-start, center, 4px);
+  font-weight: $weight-semibold;
+}
+
+.streak {
+  opacity: 0.85;
+}
+
+.userBox {
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-2;
+  border-radius: $radius-md;
+  background: $color-bg;
+}
+
+.collapsed .userBox {
+  justify-content: center;
+  background: transparent;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  strong {
+    font-size: $font-size-xs;
+    font-weight: $weight-semibold;
+    color: $color-text;
+    @include truncate;
+  }
+
+  span {
+    font-size: 0.6875rem;
+    color: $color-text-soft;
+  }
+}
+
+.logout {
+  width: 30px;
+  height: 30px;
+  border-radius: $radius-sm;
+  color: $color-text-soft;
+  @include flex-center;
+  transition: background $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}

@@ -1,0 +1,77 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  @include flex-center;
+  padding: $space-4;
+}
+
+.modal {
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: $color-card;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-xl;
+  overflow: hidden;
+}
+
+.sm {
+  max-width: 400px;
+}
+.md {
+  max-width: 560px;
+}
+.lg {
+  max-width: 760px;
+}
+.full {
+  max-width: 1080px;
+}
+
+.header {
+  @include flex-between($space-4);
+  padding: $space-6;
+  border-bottom: 1px solid $color-border;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $weight-bold;
+}
+
+.description {
+  margin-top: $space-1;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-md;
+  color: $color-text-muted;
+  @include flex-center;
+  transition: background $transition-fast, color $transition-fast;
+  &:hover {
+    background: $color-bg;
+    color: $color-text;
+  }
+}
+
+.body {
+  padding: $space-6;
+  overflow-y: auto;
+  @include scrollbar;
+}
+
+.footer {
+  @include flex(row, flex-end, center, $space-3);
+  padding: $space-5 $space-6;
+  background: $color-bg;
+  border-top: 1px solid $color-border;
+}

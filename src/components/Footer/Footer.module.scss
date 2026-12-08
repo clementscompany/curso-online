@@ -1,0 +1,111 @@
+.footer {
+  margin-top: $space-24;
+  background: $color-dark;
+  color: #cbd5e1;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  gap: $space-10;
+  padding-block: $space-16 $space-10;
+
+  @include respond-to('desktop') {
+    grid-template-columns: 1.3fr 2fr;
+    gap: $space-16;
+  }
+}
+
+.brand {
+  max-width: 420px;
+}
+
+.description {
+  margin-top: $space-5;
+  font-size: $font-size-sm;
+  line-height: $line-normal;
+  color: #94a3b8;
+}
+
+.contact {
+  margin-top: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    font-size: $font-size-sm;
+    color: #94a3b8;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-8;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.column {
+  h4 {
+    margin-bottom: $space-4;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: #fff;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  a {
+    font-size: $font-size-sm;
+    color: #94a3b8;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+.bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bottom {
+  @include container;
+  @include flex(row, space-between, center, $space-4);
+  flex-wrap: wrap;
+  padding-block: $space-5;
+  font-size: $font-size-xs;
+  color: #94a3b8;
+}
+
+.socials {
+  display: flex;
+  gap: $space-2;
+
+  a {
+    width: 34px;
+    height: 34px;
+    border-radius: $radius-sm;
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    @include flex-center;
+    transition: background $transition-fast, color $transition-fast;
+
+    &:hover {
+      background: $color-primary;
+      color: #fff;
+    }
+  }
+}

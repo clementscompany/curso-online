@@ -1,0 +1,173 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar;
+  border-bottom: 1px solid $color-border;
+  @include glass(0.85);
+}
+
+.inner {
+  @include container;
+  height: $navbar-height;
+  @include flex-between($space-6);
+}
+
+.links {
+  display: none;
+  align-items: center;
+  gap: $space-2;
+
+  @include respond-to('desktop') {
+    display: flex;
+  }
+}
+
+.link {
+  position: relative;
+  padding: $space-2 $space-4;
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+  border-radius: $radius-md;
+  transition: color $transition-fast, background $transition-fast;
+
+  &:hover {
+    color: $color-text;
+    background: $color-border-soft;
+  }
+
+  &.active {
+    color: $color-primary;
+    background: $color-primary-soft;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.desktopOnly {
+  display: none;
+
+  @include respond-to('tablet') {
+    display: inline-flex;
+  }
+}
+
+.burger {
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-md;
+  color: $color-text;
+  @include flex-center;
+  border: 1px solid $color-border;
+  background: $color-card;
+
+  @include respond-to('desktop') {
+    display: none;
+  }
+}
+
+// ---------- Profile dropdown ----------
+.profile {
+  position: relative;
+}
+
+.profileTrigger {
+  @include flex(row, flex-start, center, $space-2);
+  padding: $space-1 $space-3 $space-1 $space-1;
+  border: 1px solid $color-border;
+  border-radius: $radius-full;
+  background: $color-card;
+  color: $color-text-muted;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $color-primary-border;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.profileName {
+  font-size: $font-size-sm;
+  font-weight: $weight-semibold;
+  color: $color-text;
+
+  @include respond-below('tablet') {
+    display: none;
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 210px;
+  padding: $space-2;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  z-index: $z-navbar;
+  transform-origin: top right;
+}
+
+.dropdownItem {
+  @include flex(row, flex-start, center, $space-2);
+  width: 100%;
+  padding: $space-3;
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+  border-radius: $radius-sm;
+  transition: background $transition-fast, color $transition-fast;
+
+  &:hover {
+    background: $color-bg;
+    color: $color-text;
+  }
+}
+
+.danger {
+  color: $color-danger;
+  &:hover {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}
+
+// ---------- Mobile ----------
+.mobileMenu {
+  overflow: hidden;
+  border-top: 1px solid $color-border;
+  background: $color-card;
+
+  @include respond-to('desktop') {
+    display: none;
+  }
+}
+
+.mobileInner {
+  @include container;
+  @include flex(column, flex-start, stretch, $space-1);
+  padding-block: $space-4;
+}
+
+.mobileLink {
+  padding: $space-3 $space-4;
+  border-radius: $radius-md;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+
+  &.active {
+    color: $color-primary;
+    background: $color-primary-soft;
+  }
+}
+
+.mobileActions {
+  @include flex(column, flex-start, stretch, $space-2);
+  margin-top: $space-3;
+}

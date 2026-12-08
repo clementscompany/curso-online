@@ -1,0 +1,525 @@
+.page {
+  width: 100%;
+}
+
+.heroSkeleton {
+  border-radius: $radius-xl;
+}
+
+// ---------------- Hero ----------------
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 360px;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background: $color-dark;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.68);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  width: 100%;
+  padding: $space-8 $space-6;
+  color: #fff;
+
+  @include respond-to('tablet') {
+    padding: $space-10 $space-8;
+  }
+}
+
+.heroTags {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+.heroTitle {
+  font-size: $font-size-2xl;
+  font-weight: $weight-extrabold;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #fff;
+
+  @include respond-to('tablet') {
+    font-size: $font-size-4xl;
+  }
+}
+
+.heroSubtitle {
+  max-width: 62ch;
+  font-size: $font-size-md;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-5;
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.92);
+
+  li {
+    @include flex(row, flex-start, center, 6px);
+
+    svg {
+      flex-shrink: 0;
+      color: #fbbf24;
+    }
+  }
+}
+
+.heroActions {
+  display: flex;
+  gap: $space-3;
+  flex-wrap: wrap;
+  margin-top: $space-2;
+}
+
+.heroFeedback,
+.heroError {
+  @include flex(row, flex-start, center, 6px);
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+}
+
+.heroFeedback {
+  color: #86efac;
+}
+
+.heroError {
+  color: #fca5a5;
+}
+
+.heroProgress {
+  max-width: 460px;
+  margin-top: $space-3;
+  padding: $space-4 $space-5;
+  border-radius: $radius-lg;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: $shadow-md;
+}
+
+// ---------------- Layout ----------------
+.layout {
+  display: grid;
+  gap: $space-6;
+  margin-top: $space-8;
+
+  @include respond-to('desktop') {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+  }
+}
+
+.main {
+  min-width: 0;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.asideCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+// ---------------- Tabs ----------------
+.tabsCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  gap: $space-1;
+  border-bottom: 1px solid $color-border;
+  overflow-x: auto;
+  @include scrollbar(6px);
+
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+}
+
+.tab {
+  position: relative;
+  padding: $space-3 $space-4;
+  font-size: $font-size-sm;
+  font-weight: $weight-semibold;
+  color: $color-text-muted;
+  white-space: nowrap;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.tabActive {
+  color: $color-primary;
+}
+
+.indicator {
+  position: absolute;
+  left: $space-3;
+  right: $space-3;
+  bottom: -1px;
+  height: 2px;
+  border-radius: $radius-full;
+  background: $color-primary;
+}
+
+.panelWrap {
+  padding-top: $space-6;
+}
+
+// ---------------- Description tab ----------------
+.description p {
+  font-size: $font-size-base;
+  line-height: $line-normal;
+  color: $color-text-muted;
+}
+
+.learnBlock {
+  margin-top: $space-6;
+}
+
+.blockTitle {
+  font-size: $font-size-lg;
+  font-weight: $weight-bold;
+  color: $color-text;
+}
+
+.learnList {
+  display: grid;
+  gap: $space-3;
+  margin-top: $space-4;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  li {
+    @include flex(row, flex-start, flex-start, $space-3);
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: $color-success;
+    }
+  }
+}
+
+// ---------------- Modules tab ----------------
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.module {
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $color-card;
+}
+
+.moduleHeader {
+  width: 100%;
+  @include flex-between($space-4);
+  padding: $space-4 $space-5;
+  background: $color-bg;
+  text-align: left;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: $color-primary-soft;
+  }
+}
+
+.moduleTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: $color-text-muted;
+  transition: transform $transition;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.lessonList {
+  overflow: hidden;
+  border-top: 1px solid $color-border;
+}
+
+.lesson {
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-3 $space-5;
+  border-bottom: 1px solid $color-border-soft;
+  transition: background $transition-fast;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: $color-primary-soft;
+  }
+}
+
+.lessonIcon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  background: $color-primary-soft;
+  color: $color-primary;
+  @include flex-center;
+}
+
+.lessonBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-medium;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+    text-transform: capitalize;
+  }
+}
+
+.lessonDone {
+  flex-shrink: 0;
+  color: $color-success;
+}
+
+.lessonLock {
+  flex-shrink: 0;
+  color: $color-text-soft;
+}
+
+// ---------------- Resources tab ----------------
+.resourceList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.resource {
+  @include flex(row, flex-start, center, $space-4);
+  padding: $space-4 $space-5;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: $color-card;
+}
+
+.resourceIcon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  background: $color-purple-soft;
+  color: $color-purple;
+  @include flex-center;
+}
+
+.resourceBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+    text-transform: uppercase;
+  }
+}
+
+// ---------------- Reviews tab ----------------
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.reviewsSummary {
+  @include flex(row, flex-start, center, $space-6);
+  padding: $space-6;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-bg;
+}
+
+.reviewsScore {
+  flex-shrink: 0;
+  text-align: center;
+
+  strong {
+    display: block;
+    font-size: $font-size-4xl;
+    font-weight: $weight-extrabold;
+    line-height: 1;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+.stars {
+  display: flex;
+  gap: 3px;
+  color: $color-warning;
+}
+
+.reviewsHint {
+  margin-top: $space-2;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.review {
+  padding: $space-5;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-card;
+}
+
+.reviewHead {
+  @include flex(row, flex-start, center, $space-3);
+}
+
+.reviewMeta {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+  }
+}
+
+.reviewComment {
+  margin-top: $space-3;
+  font-size: $font-size-sm;
+  line-height: $line-normal;
+  color: $color-text-muted;
+}
+
+// ---------------- Aside ----------------
+.teacher {
+  @include flex(row, flex-start, center, $space-4);
+}
+
+.teacherBody {
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-base;
+    font-weight: $weight-bold;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+.asideBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.asideLabel {
+  font-size: $font-size-xs;
+  font-weight: $weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-soft;
+}
+
+.tagRow {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+.metaLine {
+  @include flex(row, flex-start, center, $space-2);
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}

@@ -1,0 +1,341 @@
+.page {
+  max-width: 1180px;
+}
+
+// ---------------- Podium ----------------
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: flex-end;
+  gap: $space-4;
+  margin-bottom: $space-8;
+
+  @include respond-to('tablet') {
+    gap: $space-6;
+  }
+}
+
+.podiumCard {
+  position: relative;
+  @include flex(column, flex-start, center, $space-2);
+  padding: $space-6 $space-4;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+  text-align: center;
+}
+
+.place1 {
+  min-height: 322px;
+  padding-top: $space-10;
+  border-color: $color-warning;
+  box-shadow: $shadow-lg;
+  background: $color-warning-soft;
+}
+
+.place2 {
+  min-height: 268px;
+}
+
+.place3 {
+  min-height: 248px;
+}
+
+.medal {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-full;
+}
+
+.medal1 {
+  width: 56px;
+  height: 56px;
+  color: #b45309;
+  background: $color-warning-soft;
+  border: 1px solid #fde68a;
+  margin-bottom: $space-2;
+}
+
+.medal2 {
+  color: $color-text-muted;
+  background: $color-bg;
+  border: 1px solid $color-border;
+}
+
+.medal3 {
+  color: $color-primary;
+  background: $color-primary-soft;
+  border: 1px solid $color-primary-border;
+}
+
+.podiumPlace {
+  font-size: $font-size-xs;
+  font-weight: $weight-bold;
+  letter-spacing: 0.08em;
+  color: $color-text-soft;
+}
+
+.podiumName {
+  font-size: $font-size-sm;
+  font-weight: $weight-bold;
+  @include truncate(1);
+  max-width: 100%;
+
+  @include respond-to('tablet') {
+    font-size: $font-size-base;
+  }
+}
+
+.podiumXp {
+  font-size: $font-size-sm;
+  font-weight: $weight-extrabold;
+  color: $color-primary;
+}
+
+.podiumBadges {
+  @include flex(row, center, center, $space-1);
+  flex-wrap: wrap;
+  margin-top: $space-1;
+}
+
+// ---------------- Summary ----------------
+.summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-bottom: $space-6;
+
+  @include respond-to('mobile') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ---------------- Filters ----------------
+.filters {
+  @include flex(column, flex-start, stretch, $space-4);
+  margin-bottom: $space-5;
+
+  @include respond-to('tablet') {
+    @include flex-between($space-4);
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.search {
+  @include flex(row, flex-start, center, $space-2);
+  flex: 1;
+  max-width: 420px;
+  padding: 0 $space-4;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text-soft;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+  }
+
+  input {
+    width: 100%;
+    padding: $space-3 0;
+    font-family: inherit;
+    font-size: $font-size-sm;
+    color: $color-text;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    &::placeholder {
+      color: $color-text-soft;
+    }
+  }
+}
+
+.tabs {
+  @include flex(row, flex-start, center, $space-1);
+  padding: $space-1;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  align-self: flex-start;
+}
+
+.tab {
+  padding: $space-2 $space-4;
+  font-size: $font-size-sm;
+  font-weight: $weight-semibold;
+  color: $color-text-muted;
+  border-radius: $radius-sm;
+  transition: background $transition-fast, color $transition-fast;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.tabActive {
+  background: $color-card;
+  color: $color-primary;
+  box-shadow: $shadow-xs;
+}
+
+// ---------------- Board ----------------
+.board {
+  overflow: hidden;
+}
+
+.boardHead,
+.row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1.7fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: $space-3;
+}
+
+.boardHead {
+  padding: $space-4 $space-5;
+  font-size: $font-size-xs;
+  font-weight: $weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-soft;
+  background: $color-bg;
+  border-bottom: 1px solid $color-border;
+
+  .colCourse,
+  .colLevel,
+  .colBadges,
+  .colXp {
+    display: none;
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: 52px minmax(0, 1.7fr) minmax(0, 1.1fr) 92px minmax(0, 1.3fr) 96px;
+
+    .colCourse,
+    .colLevel,
+    .colBadges,
+    .colXp {
+      display: block;
+    }
+  }
+}
+
+.list {
+  list-style: none;
+}
+
+.row {
+  padding: $space-4 $space-5;
+  border-bottom: 1px solid $color-border-soft;
+  transition: background $transition-fast;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: $color-bg;
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: 52px minmax(0, 1.7fr) minmax(0, 1.1fr) 92px minmax(0, 1.3fr) 96px;
+  }
+}
+
+.rowMe {
+  background: $color-primary-soft;
+  border-left: 3px solid $color-primary;
+}
+
+.rank {
+  font-size: $font-size-sm;
+  font-weight: $weight-bold;
+  color: $color-text-muted;
+}
+
+.rankTop {
+  color: $color-primary;
+}
+
+.who {
+  @include flex(row, flex-start, center, $space-3);
+  min-width: 0;
+}
+
+.whoText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  @include flex(row, flex-start, center, $space-2);
+  font-size: $font-size-sm;
+  font-weight: $weight-semibold;
+  color: $color-text;
+  min-width: 0;
+}
+
+.nameText {
+  @include truncate(1);
+}
+
+.studentNumber {
+  font-size: $font-size-xs;
+  color: $color-text-soft;
+}
+
+.course,
+.level,
+.badges,
+.xp,
+.noBadges {
+  display: none;
+}
+
+.course {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.badges {
+  flex-wrap: wrap;
+  gap: $space-1;
+}
+
+.noBadges {
+  color: $color-text-soft;
+}
+
+.xp {
+  font-size: $font-size-sm;
+  font-weight: $weight-bold;
+  color: $color-text;
+  text-align: right;
+}
+
+.emptyWrap {
+  padding: $space-10 $space-6;
+}
+
+@include respond-to('desktop') {
+  .course,
+  .level,
+  .xp {
+    display: block;
+  }
+
+  .badges {
+    display: flex;
+  }
+
+  .noBadges {
+    display: inline;
+  }
+}

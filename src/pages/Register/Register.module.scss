@@ -1,0 +1,389 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: $color-bg;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  @include respond-to('desktop') {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+}
+
+// ---------------- Form panel ----------------
+.panel {
+  @include flex-center;
+  padding: $space-8 $space-6;
+  background: $color-card;
+
+  @include respond-to('tablet') {
+    padding: $space-12 $space-8;
+  }
+
+  @include respond-to('desktop') {
+    padding: $space-16 $space-12;
+  }
+}
+
+.formCard {
+  width: 100%;
+  max-width: 440px;
+}
+
+.formHead {
+  margin-bottom: $space-6;
+}
+
+.formTitle {
+  font-size: $font-size-2xl;
+  font-weight: $weight-extrabold;
+  letter-spacing: -0.02em;
+}
+
+.formSubtitle {
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.alert {
+  @include flex(row, flex-start, flex-start, $space-3);
+  margin-bottom: $space-5;
+  padding: $space-3 $space-4;
+  background: $color-danger-soft;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: #b91c1c;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+.form {
+  @include flex(column, flex-start, stretch, $space-4);
+}
+
+// ---------------- Fields ----------------
+.field {
+  @include flex(column, flex-start, stretch, $space-2);
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: $weight-medium;
+    color: $color-text;
+  }
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: $space-4;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-text-soft;
+  pointer-events: none;
+}
+
+.input {
+  @include input-base;
+  height: 48px;
+  padding-left: $space-12;
+}
+
+.hasToggle .input {
+  padding-right: $space-12;
+}
+
+.toggle {
+  position: absolute;
+  right: $space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  @include flex-center;
+  transition: color $transition-fast, background $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-primary;
+    background: $color-primary-soft;
+  }
+}
+
+.fieldError {
+  font-size: $font-size-xs;
+  color: $color-danger;
+}
+
+.fieldInvalid .input {
+  border-color: $color-danger;
+
+  &:focus {
+    border-color: $color-danger;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14);
+  }
+}
+
+// ---------------- Password strength ----------------
+.strength {
+  @include flex(column, flex-start, stretch, $space-2);
+  margin-top: $space-1;
+}
+
+.strengthBars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.strengthBar {
+  height: 5px;
+  border-radius: $radius-full;
+  background: $color-border;
+  transition: background $transition;
+}
+
+.segDanger {
+  background: $color-danger;
+}
+
+.segWarning {
+  background: $color-warning;
+}
+
+.segSuccess {
+  background: $color-success;
+}
+
+.strengthMeta {
+  @include flex-between($space-2);
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.strengthValue {
+  font-weight: $weight-semibold;
+}
+
+.labelIdle {
+  color: $color-text-soft;
+}
+
+.labelDanger {
+  color: $color-danger;
+}
+
+.labelWarning {
+  color: #d97706;
+}
+
+.labelSuccess {
+  color: #16a34a;
+}
+
+// ---------------- Terms ----------------
+.termsBlock {
+  @include flex(column, flex-start, stretch, $space-2);
+}
+
+.terms {
+  @include flex(row, flex-start, flex-start, $space-3);
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: $color-primary;
+    cursor: pointer;
+  }
+
+  a {
+    font-weight: $weight-medium;
+    color: $color-primary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ---------------- Footer ----------------
+.footer {
+  margin-top: $space-6;
+  padding-top: $space-6;
+  border-top: 1px solid $color-border;
+  text-align: center;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  a {
+    font-weight: $weight-semibold;
+    color: $color-primary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ---------------- Brand panel ----------------
+.brand {
+  position: relative;
+  overflow: hidden;
+  order: -1;
+  padding: $space-6;
+  background: $color-primary;
+  color: #fff;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: $color-brand-green;
+    pointer-events: none;
+  }
+
+  @include respond-to('desktop') {
+    order: 0;
+    @include flex(column, center, flex-start);
+    padding: $space-16 $space-12;
+  }
+}
+
+.brandInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  @include flex(column, flex-start, stretch, $space-4);
+
+  @include respond-to('desktop') {
+    gap: $space-8;
+    max-width: 460px;
+  }
+}
+
+.brandTitle {
+  font-size: $font-size-xl;
+  font-weight: $weight-extrabold;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.15;
+
+  @include respond-to('desktop') {
+    font-size: $font-size-3xl;
+  }
+}
+
+.brandText {
+  display: none;
+  margin-top: $space-4;
+  max-width: 44ch;
+  font-size: $font-size-base;
+  color: #cbd5e1;
+
+  @include respond-to('desktop') {
+    display: block;
+  }
+}
+
+.benefits {
+  display: none;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include respond-to('desktop') {
+    display: flex;
+  }
+
+  li {
+    @include flex(row, flex-start, flex-start, $space-4);
+  }
+}
+
+.benefitIcon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  @include flex-center;
+}
+
+.benefitCopy {
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: #fff;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: #cbd5e1;
+  }
+}
+
+.brandStats {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-3;
+
+  @include respond-to('desktop') {
+    display: grid;
+  }
+}
+
+.brandStat {
+  padding: $space-3;
+  text-align: center;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  strong {
+    display: block;
+    font-size: $font-size-lg;
+    font-weight: $weight-extrabold;
+    color: #fff;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: #cbd5e1;
+  }
+}
+
+.brandFoot {
+  display: none;
+  padding-top: $space-6;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: $font-size-xs;
+  color: #94a3b8;
+
+  @include respond-to('desktop') {
+    display: block;
+  }
+}

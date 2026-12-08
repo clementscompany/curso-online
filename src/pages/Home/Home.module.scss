@@ -1,0 +1,540 @@
+.page {
+  overflow-x: hidden;
+}
+
+// ---------------- Shared section rhythm ----------------
+.section,
+.sectionAlt {
+  padding-block: $space-16;
+
+  @include respond-to('tablet') {
+    padding-block: $space-20;
+  }
+}
+
+.section {
+  @include container;
+}
+
+.sectionAlt {
+  background: $color-card;
+  border-block: 1px solid $color-border;
+}
+
+.sectionInner {
+  @include container;
+}
+
+// ---------------- Hero ----------------
+.hero {
+  position: relative;
+  background: $color-bg;
+  border-bottom: 1px solid $color-border;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: max(calc((100vw - #{$container-max}) / 2), 12px);
+    width: clamp(240px, 31vw, 420px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    background: url('../../assets/images/emblema_IMIB_sem_fundo.svg') center / contain no-repeat;
+    opacity: 0.1;
+    filter: drop-shadow(0 16px 36px rgba($color-brand-green, 0.2));
+    pointer-events: none;
+  }
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  @include container;
+  display: grid;
+  gap: $space-10;
+  padding-block: $space-12 $space-16;
+
+  @include respond-to('desktop') {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: $space-16;
+    padding-block: $space-20 $space-24;
+  }
+}
+
+.heroBadge {
+  margin-bottom: $space-5;
+}
+
+.heroTitle {
+  font-size: $font-size-3xl;
+  font-weight: $weight-extrabold;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+
+  @include respond-to('tablet') {
+    font-size: $font-size-5xl;
+  }
+}
+
+.heroText {
+  margin-top: $space-5;
+  max-width: 56ch;
+  font-size: $font-size-md;
+  color: $color-text-muted;
+}
+
+.heroActions {
+  @include flex(row, flex-start, center, $space-3);
+  flex-wrap: wrap;
+  margin-top: $space-8;
+}
+
+.heroHighlights {
+  @include flex(row, flex-start, center, $space-6);
+  flex-wrap: wrap;
+  margin-top: $space-8;
+  padding-top: $space-6;
+  border-top: 1px solid $color-border;
+
+  li {
+    @include flex(row, flex-start, center, $space-2);
+    font-size: $font-size-sm;
+    font-weight: $weight-medium;
+    color: $color-text-muted;
+
+    svg {
+      color: $color-primary;
+    }
+  }
+}
+
+.heroVisual {
+  position: relative;
+}
+
+.heroImage {
+  width: 100%;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-border;
+  box-shadow: $shadow-xl;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+}
+
+.floatingCard {
+  position: absolute;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+}
+
+.cardCode {
+  top: 8%;
+  right: -6%;
+  width: 250px;
+  padding: $space-3;
+  display: none;
+
+  @include respond-to('tablet') {
+    display: block;
+  }
+
+  pre {
+    font-family: $font-mono;
+    font-size: 0.6875rem;
+    line-height: 1.55;
+    color: #334155;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.codeHeader {
+  @include flex(row, flex-start, center, 5px);
+  margin-bottom: $space-3;
+
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $color-border;
+
+    &:first-child {
+      background: #fca5a5;
+    }
+    &:nth-child(2) {
+      background: #fcd34d;
+    }
+    &:nth-child(3) {
+      background: #86efac;
+    }
+  }
+}
+
+.cardXp {
+  bottom: 8%;
+  left: -4%;
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-3 $space-4;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-bold;
+  }
+
+  span {
+    font-size: 0.6875rem;
+    color: $color-text-soft;
+  }
+}
+
+.xpIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-md;
+  background: $color-success-soft;
+  color: $color-success;
+  @include flex-center;
+}
+
+// ---------------- Stats strip ----------------
+.statsStrip {
+  background: $color-card;
+  border-bottom: 1px solid $color-border;
+}
+
+.statsInner {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-6;
+  padding-block: $space-8;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.statItem {
+  text-align: center;
+
+  strong {
+    display: block;
+    font-size: $font-size-2xl;
+    font-weight: $weight-extrabold;
+    letter-spacing: -0.03em;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+// ---------------- Featured courses ----------------
+.courseGrid {
+  display: grid;
+  gap: $space-6;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ---------------- Features ----------------
+.featureGrid {
+  display: grid;
+  gap: $space-5;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.featureCard {
+  padding: $space-6;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  transition: box-shadow $transition, border-color $transition, transform $transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    border-color: $color-primary-border;
+  }
+
+  h3 {
+    margin-bottom: $space-2;
+    font-size: $font-size-md;
+    font-weight: $weight-bold;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}
+
+.featureIcon {
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  margin-bottom: $space-5;
+  border-radius: $radius-md;
+  @include flex-center;
+}
+
+.primary {
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+.success {
+  background: $color-success-soft;
+  color: #16a34a;
+}
+.warning {
+  background: $color-warning-soft;
+  color: #d97706;
+}
+.danger {
+  background: $color-danger-soft;
+  color: $color-danger;
+}
+.purple {
+  background: $color-purple-soft;
+  color: $color-purple;
+}
+
+// ---------------- Steps ----------------
+.steps {
+  display: grid;
+  gap: $space-6;
+  counter-reset: step;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.step {
+  position: relative;
+  padding: $space-6;
+  padding-top: $space-8;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+
+  h3 {
+    margin: $space-3 0 $space-2;
+    font-size: $font-size-base;
+    font-weight: $weight-bold;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}
+
+.stepMark {
+  width: 44px;
+  height: 44px;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: #fff;
+  @include flex-center;
+  box-shadow: $shadow-primary;
+}
+
+.stepNumber {
+  position: absolute;
+  top: $space-4;
+  right: $space-5;
+  font-size: $font-size-2xl;
+  font-weight: $weight-extrabold;
+  color: $color-border;
+  letter-spacing: -0.04em;
+}
+
+// ---------------- Statistics band ----------------
+.band {
+  position: relative;
+  overflow: hidden;
+  margin-block: $space-8;
+  padding-block: $space-16;
+  background: $color-primary;
+  color: #fff;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: max(calc((100vw - #{$container-max}) / 2), 12px);
+    width: clamp(250px, 34vw, 460px);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    background: url('../../assets/images/emblema_IMIB_sem_fundo.svg') center / contain no-repeat;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+}
+
+.bandInner {
+  position: relative;
+  z-index: 1;
+  @include container;
+  display: grid;
+  gap: $space-10;
+
+  @include respond-to('desktop') {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: $space-16;
+  }
+}
+
+.bandCopy {
+  h2 {
+    font-size: $font-size-2xl;
+    font-weight: $weight-extrabold;
+    color: #fff;
+
+    @include respond-to('tablet') {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  p {
+    margin: $space-4 0 $space-8;
+    max-width: 50ch;
+    color: #cbd5e1;
+  }
+}
+
+.bandStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-5;
+}
+
+.bandStat {
+  padding: $space-5;
+  border-radius: $radius-lg;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  strong {
+    display: block;
+    font-size: $font-size-2xl;
+    font-weight: $weight-extrabold;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: #cbd5e1;
+  }
+}
+
+// ---------------- Testimonials ----------------
+.testimonialGrid {
+  display: grid;
+  gap: $space-5;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.testimonial {
+  @include flex(column, flex-start, stretch, $space-4);
+  padding: $space-6;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+
+  blockquote {
+    flex: 1;
+    font-size: $font-size-sm;
+    line-height: $line-normal;
+    color: $color-text-muted;
+  }
+
+  figcaption {
+    @include flex(row, flex-start, center, $space-3);
+    padding-top: $space-4;
+    border-top: 1px solid $color-border-soft;
+
+    strong {
+      display: block;
+      font-size: $font-size-sm;
+    }
+
+    span {
+      font-size: $font-size-xs;
+      color: $color-text-soft;
+    }
+  }
+}
+
+.rating {
+  display: flex;
+  gap: 3px;
+  color: $color-warning;
+}
+
+// ---------------- Final CTA ----------------
+.finalCta {
+  padding-block: $space-16 $space-20;
+  background: $color-bg;
+}
+
+.finalInner {
+  @include container($max: 760px);
+  text-align: center;
+
+  h2 {
+    font-size: $font-size-2xl;
+    font-weight: $weight-extrabold;
+
+    @include respond-to('tablet') {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  p {
+    margin-top: $space-4;
+    font-size: $font-size-md;
+    color: $color-text-muted;
+  }
+}
+
+.finalActions {
+  @include flex(row, center, center, $space-3);
+  flex-wrap: wrap;
+  margin-top: $space-8;
+}

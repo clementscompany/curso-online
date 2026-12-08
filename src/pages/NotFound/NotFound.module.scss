@@ -1,0 +1,53 @@
+.page {
+  min-height: 70vh;
+  @include flex-center;
+  padding: $space-16 $space-6;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  padding: $space-12 $space-8;
+  text-align: center;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-lg;
+  @include flex(column, center, center, $space-4);
+
+  h1 {
+    font-size: $font-size-2xl;
+    font-weight: $weight-extrabold;
+  }
+
+  p {
+    max-width: 44ch;
+    font-size: $font-size-sm;
+  }
+}
+
+.code {
+  font-size: $font-size-5xl;
+  font-weight: $weight-extrabold;
+  letter-spacing: -0.05em;
+  color: $color-primary;
+}
+
+.actions {
+  @include flex(row, center, center, $space-3);
+  flex-wrap: wrap;
+  margin-top: $space-2;
+}
+
+.back {
+  @include flex(row, center, center, $space-2);
+  margin-top: $space-3;
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}

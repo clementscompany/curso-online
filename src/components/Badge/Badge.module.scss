@@ -1,0 +1,62 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  border-radius: $radius-full;
+  font-weight: $weight-semibold;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.sm {
+  padding: 3px $space-2;
+  font-size: 0.6875rem;
+}
+.md {
+  padding: $space-1 $space-3;
+  font-size: $font-size-xs;
+}
+
+.primary {
+  color: $color-primary-dark;
+  background: $color-primary-soft;
+  border-color: $color-primary-border;
+}
+.success {
+  color: #15803d;
+  background: $color-success-soft;
+  border-color: #bbf7d0;
+}
+.warning {
+  color: #b45309;
+  background: $color-warning-soft;
+  border-color: #fde68a;
+}
+.danger {
+  color: #b91c1c;
+  background: $color-danger-soft;
+  border-color: #fecaca;
+}
+.purple {
+  color: $color-purple;
+  background: $color-purple-soft;
+  border-color: #ddd6fe;
+}
+.neutral {
+  color: $color-text-muted;
+  background: $color-bg;
+  border-color: $color-border;
+}
+.dark {
+  color: #cbd5e1;
+  background: $color-dark;
+  border-color: transparent;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

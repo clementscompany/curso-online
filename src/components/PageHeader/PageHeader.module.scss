@@ -1,0 +1,42 @@
+.header {
+  @include flex(row, space-between, flex-end, $space-6);
+  flex-wrap: wrap;
+  margin-bottom: $space-8;
+}
+
+.text {
+  max-width: 720px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: $space-2;
+  font-size: $font-size-xs;
+  font-weight: $weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-weight: $weight-extrabold;
+  letter-spacing: -0.025em;
+  color: $color-text;
+
+  @include respond-to('tablet') {
+    font-size: $font-size-3xl;
+  }
+}
+
+.subtitle {
+  margin-top: $space-2;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  max-width: 60ch;
+}
+
+.actions {
+  @include flex(row, flex-start, center, $space-3);
+  flex-wrap: wrap;
+}

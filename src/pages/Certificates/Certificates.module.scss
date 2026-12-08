@@ -1,0 +1,213 @@
+.page {
+  max-width: 1180px;
+}
+
+// ---------------- Summary ----------------
+.summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-bottom: $space-8;
+
+  @include respond-to('mobile') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ---------------- Grid ----------------
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.certCard {
+  @include flex(column, flex-start, stretch, 0);
+  height: 100%;
+  overflow: hidden;
+}
+
+.certBand {
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-5 $space-6;
+  background: $color-primary;
+  color: $color-text-inverse;
+}
+
+.certBandIcon {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.certBandText {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    font-size: $font-size-base;
+    font-weight: $weight-bold;
+    color: $color-text-inverse;
+    @include truncate(1);
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: rgba(255, 255, 255, 0.82);
+  }
+}
+
+.certBody {
+  flex: 1;
+  padding: $space-5 $space-6;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.rowItem {
+  @include flex-between($space-4);
+
+  dt {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  dd {
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+    text-align: right;
+  }
+}
+
+.mono {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  letter-spacing: 0.02em;
+  color: $color-primary-dark;
+}
+
+.certFooter {
+  @include flex(row, flex-start, center, $space-2);
+  flex-wrap: wrap;
+  padding: $space-5 $space-6;
+  background: $color-bg;
+  border-top: 1px solid $color-border;
+}
+
+.feedback {
+  padding: 0 $space-6 $space-4;
+  font-size: $font-size-xs;
+  font-weight: $weight-medium;
+  color: $color-success;
+}
+
+// ---------------- Detail preview ----------------
+.preview {
+  border-radius: $radius-lg;
+  background: $color-primary-soft;
+  padding: $space-4;
+}
+
+.previewInner {
+  position: relative;
+  padding: $space-8 $space-6;
+  background: $color-card;
+  border: 2px solid $color-primary-border;
+  border-radius: $radius-md;
+  text-align: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px dashed $color-border;
+    border-radius: $radius-sm;
+    pointer-events: none;
+  }
+}
+
+.previewHead {
+  @include flex(column, center, center, $space-3);
+  margin-bottom: $space-6;
+}
+
+.previewEyebrow {
+  font-size: $font-size-xs;
+  font-weight: $weight-semibold;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $color-text-soft;
+}
+
+.previewText {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.previewName {
+  margin: $space-2 0;
+  font-size: $font-size-2xl;
+  font-weight: $weight-extrabold;
+  color: $color-text;
+}
+
+.previewCourse {
+  margin: $space-2 0 $space-6;
+  font-size: $font-size-lg;
+  font-weight: $weight-bold;
+  color: $color-primary;
+}
+
+.previewMeta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-3;
+  padding: $space-5;
+  background: $color-bg;
+  border-radius: $radius-md;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  div {
+    @include flex(column, center, center, $space-1);
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  strong {
+    font-size: $font-size-sm;
+    font-weight: $weight-bold;
+    color: $color-text;
+  }
+}
+
+.previewFoot {
+  @include flex(row, center, center, $space-4);
+  flex-wrap: wrap;
+  margin-top: $space-6;
+  padding-top: $space-5;
+  border-top: 1px solid $color-border-soft;
+}
+
+.previewId {
+  font-family: $font-mono;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

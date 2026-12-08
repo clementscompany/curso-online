@@ -1,0 +1,48 @@
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: $color-border;
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+
+.barTrack {
+  fill: $color-border-soft;
+}
+
+.axisLabel {
+  font-size: 12px;
+  font-weight: 500;
+  fill: $color-text-soft;
+  font-family: $font-family;
+}
+
+.donut {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donutContent {
+  position: absolute;
+  inset: 0;
+  @include flex(column, center, center, 2px);
+
+  strong {
+    font-size: $font-size-xl;
+    font-weight: $weight-extrabold;
+    color: $color-text;
+    letter-spacing: -0.02em;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}

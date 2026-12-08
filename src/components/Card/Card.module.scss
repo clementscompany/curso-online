@@ -1,0 +1,29 @@
+.card {
+  position: relative;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+}
+
+.padding-none {
+  padding: 0;
+}
+.padding-sm {
+  padding: $space-4;
+}
+.padding-md {
+  padding: $space-6;
+}
+.padding-lg {
+  padding: $space-8;
+}
+
+.hoverable {
+  cursor: pointer;
+  transition: box-shadow $transition, border-color $transition;
+  &:hover {
+    box-shadow: $shadow-lg;
+    border-color: $color-primary-border;
+  }
+}

@@ -1,0 +1,279 @@
+.page {
+  width: 100%;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+}
+
+// ---------------- Statistics ----------------
+.statsGrid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+// ---------------- Charts ----------------
+.chartsGrid {
+  display: grid;
+  gap: $space-6;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.chartHead {
+  @include flex-between($space-4);
+  flex-wrap: wrap;
+
+  h2 {
+    font-size: $font-size-md;
+    font-weight: $weight-bold;
+    color: $color-text;
+  }
+}
+
+.legend {
+  @include flex(row, flex-start, center, $space-2);
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.legendDotPrimary,
+.legendDotPurple {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legendDotPrimary {
+  background: $color-primary;
+}
+
+.legendDotPurple {
+  background: $color-purple;
+}
+
+.chartNote {
+  font-size: $font-size-xs;
+  color: $color-text-soft;
+}
+
+// ---------------- Continue learning ----------------
+.continueSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.continueGrid {
+  display: grid;
+  gap: $space-5;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ---------------- Bottom row ----------------
+.bottomGrid {
+  display: grid;
+  gap: $space-6;
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.panelHead {
+  @include flex-between($space-4);
+
+  h2 {
+    font-size: $font-size-md;
+    font-weight: $weight-bold;
+    color: $color-text;
+  }
+}
+
+// Achievements
+.achievementList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  li {
+    @include flex(row, flex-start, center, $space-3);
+  }
+}
+
+.achievementIcon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  background: $color-primary-soft;
+  color: $color-primary;
+  @include flex-center;
+}
+
+.achievementBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+
+  p {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+.achievementDate {
+  flex-shrink: 0;
+  font-size: $font-size-xs;
+  color: $color-text-soft;
+}
+
+// Activity timeline
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.timelineItem {
+  @include flex(row, flex-start, flex-start, $space-3);
+}
+
+.timelineDot {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-top: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px $color-border-soft;
+}
+
+.lesson {
+  background: $color-primary;
+}
+.challenge {
+  background: $color-warning;
+}
+.course {
+  background: $color-success;
+}
+.achievement {
+  background: $color-purple;
+}
+
+.timelineBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-medium;
+    color: $color-text;
+  }
+}
+
+.timelineMeta {
+  font-size: $font-size-xs;
+  color: $color-text-soft;
+}
+
+// ---------------- Messages ----------------
+.messagesSection {
+  scroll-margin-top: 96px;
+}
+
+.messageList {
+  display: flex;
+  flex-direction: column;
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.messageRow {
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-4 0;
+  border-bottom: 1px solid $color-border-soft;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.unread .messageBody strong {
+  color: $color-primary;
+}
+
+.messageBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+
+  p {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    @include truncate(1);
+  }
+}
+
+.messageMeta {
+  @include flex(row, flex-end, center, $space-2);
+  flex-shrink: 0;
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+  }
+}
+
+.unreadDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $color-primary;
+}

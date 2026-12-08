@@ -1,0 +1,61 @@
+.wrapper {
+  width: 100%;
+}
+
+.header {
+  @include flex-between;
+  margin-bottom: $space-2;
+}
+
+.label {
+  font-size: $font-size-xs;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+}
+
+.value {
+  font-size: $font-size-xs;
+  font-weight: $weight-semibold;
+  color: $color-text;
+}
+
+.track {
+  width: 100%;
+  background: $color-border-soft;
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+.sm {
+  height: 5px;
+}
+.md {
+  height: 8px;
+}
+.lg {
+  height: 12px;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: $radius-full;
+  transition: width $transition-slow;
+}
+
+.primary {
+  background: $color-primary;
+}
+.success {
+  background: $color-brand-green-dark;
+}
+.warning {
+  background: $color-warning;
+}
+.danger {
+  background: $color-danger;
+}
+
+.striped {
+  opacity: 0.86;
+}

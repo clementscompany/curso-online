@@ -1,0 +1,415 @@
+.page {
+  max-width: 1180px;
+}
+
+// ---------------- Hero ----------------
+.hero {
+  position: relative;
+  margin-bottom: $space-6;
+  background: $color-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+}
+
+.cover {
+  height: 156px;
+  background-color: $color-dark;
+  background-size: cover;
+  background-position: center;
+
+  @include respond-to('tablet') {
+    height: 198px;
+  }
+}
+
+.coverOverlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.heroBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: 0 $space-6 $space-6;
+  margin-top: -48px;
+
+  @include respond-to('desktop') {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: $space-6;
+  }
+}
+
+.heroAvatar {
+  flex-shrink: 0;
+  border-radius: $radius-full;
+  box-shadow: 0 0 0 4px $color-card, $shadow-md;
+}
+
+.heroText {
+  flex: 1;
+  min-width: 0;
+}
+
+.heroTop {
+  @include flex(row, flex-start, center, $space-3);
+  flex-wrap: wrap;
+
+  h1 {
+    font-size: $font-size-2xl;
+    font-weight: $weight-extrabold;
+    letter-spacing: -0.025em;
+  }
+}
+
+.heroMeta {
+  @include flex(row, flex-start, center, $space-4);
+  flex-wrap: wrap;
+  margin-top: $space-3;
+
+  li {
+    @include flex(row, flex-start, center, $space-1);
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+
+    svg {
+      color: $color-primary;
+    }
+  }
+}
+
+.bio {
+  margin-top: $space-3;
+  max-width: 62ch;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.heroAction {
+  flex-shrink: 0;
+
+  @include respond-to('desktop') {
+    margin-left: auto;
+  }
+}
+
+.savedNote {
+  padding: $space-3 $space-6;
+  font-size: $font-size-xs;
+  font-weight: $weight-medium;
+  color: $color-success;
+  background: $color-success-soft;
+  border-top: 1px solid #bbf7d0;
+}
+
+// ---------------- Card head ----------------
+.cardHead {
+  @include flex-between($space-4);
+  align-items: center;
+  margin-bottom: $space-5;
+  flex-wrap: wrap;
+
+  h3 {
+    font-size: $font-size-md;
+    font-weight: $weight-bold;
+  }
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: $space-1;
+  font-size: $font-size-xs;
+  font-weight: $weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+// ---------------- XP ----------------
+.xpCard {
+  margin-bottom: $space-6;
+}
+
+.xpHint {
+  margin-top: $space-3;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  strong {
+    color: $color-primary;
+    font-weight: $weight-bold;
+  }
+}
+
+// ---------------- Stats ----------------
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-4;
+  margin-bottom: $space-6;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include respond-to('wide') {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+// ---------------- Columns ----------------
+.columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to('desktop') {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.muted {
+  font-size: $font-size-sm;
+  color: $color-text-soft;
+}
+
+// ---------------- Skills ----------------
+.skills {
+  @include flex(column, flex-start, stretch, $space-5);
+
+  li {
+    display: block;
+  }
+}
+
+.skillTop {
+  @include flex-between($space-3);
+  margin-bottom: $space-2;
+  font-size: $font-size-sm;
+
+  span:first-child {
+    font-weight: $weight-medium;
+    color: $color-text;
+  }
+
+  span:last-child {
+    font-weight: $weight-semibold;
+    color: $color-primary;
+  }
+}
+
+// ---------------- Achievements ----------------
+.achievements {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-3;
+
+  @include respond-to('mobile') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: 1fr;
+  }
+}
+
+.achievement {
+  @include flex(row, flex-start, flex-start, $space-3);
+  padding: $space-4;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $color-warning;
+    box-shadow: $shadow-xs;
+  }
+}
+
+.achievementIcon {
+  @include flex-center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  background: $color-warning-soft;
+  color: #b45309;
+}
+
+.achievementBody {
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-bold;
+  }
+
+  p {
+    margin-top: 2px;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+.achievementDate {
+  display: inline-block;
+  margin-top: $space-2;
+  font-size: 0.6875rem;
+  color: $color-text-soft;
+}
+
+// ---------------- Certificates list ----------------
+.certList {
+  @include flex(column, flex-start, stretch, $space-3);
+}
+
+.certItem {
+  @include flex(row, flex-start, center, $space-3);
+  padding: $space-3;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.certIcon {
+  @include flex-center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.certBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    @include truncate(1);
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+  }
+}
+
+// ---------------- Timeline ----------------
+.timeline {
+  @include flex(column, flex-start, stretch, 0);
+  position: relative;
+}
+
+.timelineItem {
+  position: relative;
+  @include flex(row, flex-start, center, $space-3);
+  padding-bottom: $space-5;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    bottom: 0;
+    left: 16px;
+    width: 2px;
+    background: $color-border;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.timelineIcon {
+  position: relative;
+  z-index: 1;
+  @include flex-center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: $radius-full;
+  border: 2px solid $color-card;
+}
+
+.typeLesson {
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+.typeChallenge {
+  background: $color-purple-soft;
+  color: $color-purple;
+}
+.typeCourse {
+  background: $color-success-soft;
+  color: #16a34a;
+}
+.typeAchievement {
+  background: $color-warning-soft;
+  color: #b45309;
+}
+
+.timelineBody {
+  flex: 1;
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $weight-medium;
+    color: $color-text;
+  }
+
+  span {
+    font-size: $font-size-xs;
+    color: $color-text-soft;
+  }
+}
+
+// ---------------- Form ----------------
+.form {
+  @include flex(column, flex-start, stretch, $space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: $weight-semibold;
+    color: $color-text;
+  }
+
+  input,
+  textarea {
+    @include input-base;
+    resize: vertical;
+  }
+}

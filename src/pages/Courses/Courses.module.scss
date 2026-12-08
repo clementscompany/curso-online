@@ -1,0 +1,118 @@
+.page {
+  width: 100%;
+}
+
+// ---------------- Filters ----------------
+.filtersCard {
+  display: grid;
+  gap: $space-4;
+  align-items: end;
+
+  @include respond-to('tablet') {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+}
+
+.searchField {
+  @include flex(row, flex-start, center, $space-2);
+  padding: $space-3 $space-4;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text-soft;
+  transition: border-color $transition-fast, box-shadow $transition-fast, background $transition-fast;
+
+  &:focus-within {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4px rgba($color-primary, 0.12);
+    background: $color-card;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: $font-size-sm;
+    color: $color-text;
+    outline: none;
+
+    &::placeholder {
+      color: $color-text-soft;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  button {
+    color: $color-text-soft;
+    @include flex-center;
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+}
+
+.selectField {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  span {
+    font-size: $font-size-xs;
+    font-weight: $weight-medium;
+    color: $color-text-muted;
+  }
+
+  select {
+    @include input-base;
+    cursor: pointer;
+    appearance: none;
+    padding-right: $space-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right $space-4 center;
+  }
+}
+
+.clearButton {
+  align-self: end;
+}
+
+// ---------------- Results ----------------
+.resultsBar {
+  @include flex-between($space-4);
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin-top: $space-8;
+  margin-bottom: $space-5;
+}
+
+.resultsCount {
+  font-size: $font-size-sm;
+  font-weight: $weight-medium;
+  color: $color-text-muted;
+}
+
+.activeFilters {
+  @include flex(row, flex-start, center, $space-2);
+  flex-wrap: wrap;
+}
+
+// ---------------- Grid ----------------
+.grid {
+  display: grid;
+  gap: $space-6;
+  grid-template-columns: 1fr;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
